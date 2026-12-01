@@ -47,15 +47,15 @@ func (httpURLLoader) Load(url string) (any, error) {
 func main() {
 	nargs := len(os.Args[1:])
 	if nargs == 0 || nargs > 2 {
-		fmt.Printf("ERROR: invalid arguments number\n\n%s\n", usage)
+		_, _ = fmt.Fprintf(os.Stderr, "ERROR: invalid number of arguments\n\n%s", usage)
 		os.Exit(1)
 	}
 
 	if os.Args[1] == "help" ||
 		os.Args[1] == "--help" ||
 		os.Args[1] == "-h" {
-		fmt.Printf("%s\n", usage)
-		os.Exit(1)
+		_, _ = fmt.Print(usage)
+		return
 	}
 
 	schemaPath := os.Args[1]
@@ -63,7 +63,7 @@ func main() {
 		var err error
 		schemaPath, err = formatFileURL(schemaPath)
 		if err != nil {
-			fmt.Printf("ERROR: invalid schema-file path: %s\n", err)
+			_, _ = fmt.Fprintf(os.Stderr, "ERROR: invalid schema-file path: %s\n", err)
 			os.Exit(1)
 		}
 	}
@@ -78,7 +78,7 @@ func main() {
 
 	schema, err := compiler.Compile(schemaPath)
 	if err != nil {
-		fmt.Println(err)
+		_, _ = fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 
@@ -86,12 +86,12 @@ func main() {
 	if nargs > 1 {
 		documentPath, err := formatFilePath(os.Args[2])
 		if err != nil {
-			fmt.Printf("ERROR: invalid document-file path: %s\n", err)
+			_, _ = fmt.Fprintf(os.Stderr, "ERROR: invalid document-file path: %s\n", err)
 			os.Exit(1)
 		}
 		f, err := os.Open(documentPath)
 		if err != nil {
-			fmt.Println(err)
+			_, _ = fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
 		defer func() { _ = f.Close() }()
@@ -100,16 +100,15 @@ func main() {
 
 	instance, err := jsonschema.UnmarshalJSON(document)
 	if err != nil {
-		fmt.Println(err)
+		_, _ = fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 
 	if err := schema.Validate(instance); err != nil {
-		fmt.Println("The document is not valid. see errors :")
-		fmt.Println(err)
+		_, _ = fmt.Fprintf(os.Stderr, "The document is not valid:\n%v\n", err)
 		os.Exit(1)
 	}
-	fmt.Println("The document is valid")
+	_, _ = fmt.Println("The document is valid")
 }
 
 func formatFilePath(path string) (string, error) {
