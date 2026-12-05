@@ -1,5 +1,34 @@
 OpenContainers Specifications
 
+Changes with v1.4.0:
+
+	Additions:
+
+	* config: add process.cpuAffinity, deprecate process.execCPUAffinity (#1296)
+
+	Minor fixes:
+
+	* schema: fix two regressions (#1307)
+	* config-linux: allow empty strings in memory policy nodes field (#1306)
+	* runtime: allow delete of a created container (#1324)
+	* specs-go: make Version a string literal (#1330)
+	* specs-go: fix JSON tag for VM hwConfig (#1331)
+	* config-linux: remove %d template requirement for netDevices (#1333)
+	* schema: fix windows.resources.cpu.affinity type to array (#1337)
+	* config: clarify startContainer hook trust requirements (#1336)
+	* specs-go: keep CPUAffinity type backward compatible (#1339)
+
+	Documentation, CI & Governance:
+
+	* Fix an error in the docs (#1311)
+	* ci: bump golangci-lint to v2.10 (#1312)
+	* Blank line before table (#1315)
+	* Add step to update website after a release (#1218)
+	* ci: bump golangci-lint to v2.14 (#1325)
+	* Add go.mod (#1326)
+	* ci: bump actions, move golangci-lint to lint.yml (#1329)
+	* schema/validate: migrate to santhosh-tekuri/jsonschema/v6 (#1327)
+
 Changes with v1.3.0:
 
 	Additions:
