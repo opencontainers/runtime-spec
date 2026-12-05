@@ -100,9 +100,9 @@ type Process struct {
 	//
 	// Deprecated: use [Process.CPUAffinity] instead, which allows more granular control
 	// during the create, start and exec phases.
-	ExecCPUAffinity *ExecCPUAffinity `json:"execCPUAffinity,omitempty" platform:"linux"`
+	ExecCPUAffinity *CPUAffinity `json:"execCPUAffinity,omitempty" platform:"linux"`
 	// CPUAffinity specifies CPU affinity for executing processes
-	CPUAffinity *CPUAffinity `json:"cpuAffinity,omitempty" platform:"linux"`
+	CPUAffinity *ProcessCPUAffinity `json:"cpuAffinity,omitempty" platform:"linux"`
 }
 
 // LinuxCapabilities specifies the list of allowed capabilities that are kept for a process.
@@ -136,14 +136,16 @@ const (
 	IOPRIO_CLASS_IDLE IOPriorityClass = "IOPRIO_CLASS_IDLE"
 )
 
-// ExecCPUAffinity specifies process' CPU affinity during runtime exec operation.
-type ExecCPUAffinity struct {
+// CPUAffinity specifies process' CPU affinity during runtime exec operation.
+// It is only used by the deprecated [Process.ExecCPUAffinity] field.
+type CPUAffinity struct {
 	Initial string `json:"initial,omitempty"`
 	Final   string `json:"final,omitempty"`
 }
 
-// CPUAffinity specifies process' CPU affinity.
-type CPUAffinity struct {
+// ProcessCPUAffinity specifies process' CPU affinity during various
+// stages of the container lifecycle.
+type ProcessCPUAffinity struct {
 	CreateRuntime   string `json:"createRuntime,omitempty"`
 	CreateContainer string `json:"createContainer,omitempty"`
 	StartContainer  string `json:"startContainer,omitempty"`
