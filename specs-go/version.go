@@ -9,8 +9,8 @@ const (
 	VersionPatch = 0
 
 	// VersionDev indicates development branch. Releases will be empty string.
-	VersionDev = "-rc.1"
+	VersionDev = "-rc.1+dev"
 )
 
 // Version is the specification version that the package types support.
-var Version = "1.4.0-rc.1"
+var Version = "1.4.0-rc.1+dev"
