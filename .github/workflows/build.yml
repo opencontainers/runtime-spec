@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: checkout source code
         uses: actions/checkout@v7
+        with:
+          # full history, so git-validation can determine the commits of the pull request
+          fetch-depth: 0
 
       - name: setup go environment
         uses: actions/setup-go@v7

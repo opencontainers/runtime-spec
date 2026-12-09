@@ -1,5 +1,8 @@
 
-EPOCH_TEST_COMMIT := 78e6667ae2d67aad100b28ee9580b41b7a24e667
+# base revision for validating commits locally; in GitHub Actions git-validation
+# determines the commit range from the triggering event (e.g. only the PR commits)
+GIT_VALIDATION_BASE ?= origin/main
+GIT_VALIDATION_VERSION ?= v1.3.0
 OUTPUT_DIRNAME    ?= output
 DOC_FILENAME      ?= oci-runtime-spec
 DOCKER            ?= $(shell command -v docker 2>/dev/null)
@@ -63,19 +66,22 @@ lint:
 	golangci-lint run
 	cd schema/validate && golangci-lint run --path-prefix schema/validate
 
-# When this is running in GitHub, it will only check the GitHub commit range
+# In GitHub Actions, git-validation (>= v1.3.0) checks only the commits of the
+# triggering event (the pull request, merge group, or push). This requires the
+# full git history (actions/checkout with fetch-depth: 0).
+# Locally, it checks the commits on this branch that are not in $(GIT_VALIDATION_BASE).
 .gitvalidation:
 	@which git-validation > /dev/null 2>/dev/null || (echo "ERROR: git-validation not found. Consider 'make install.tools' target" && false)
-ifdef GITHUB_SHA
-	git-validation -q -run DCO,short-subject,dangling-whitespace -range $(GITHUB_SHA)..HEAD
+ifeq "$(GITHUB_ACTIONS)" "true"
+	git-validation -v -run DCO,short-subject,dangling-whitespace
 else
-	git-validation -v -run DCO,short-subject,dangling-whitespace -range $(EPOCH_TEST_COMMIT)..HEAD
+	git-validation -v -run DCO,short-subject,dangling-whitespace -range $(GIT_VALIDATION_BASE)..HEAD
 endif
 
 install.tools: .install.gitvalidation
 
 .install.gitvalidation:
-	go install github.com/vbatts/git-validation@v1.2.0
+	go install github.com/vbatts/git-validation@$(GIT_VALIDATION_VERSION)
 
 clean:
 	rm -rf $(OUTPUT_DIRNAME) *~
