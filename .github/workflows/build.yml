@@ -29,10 +29,28 @@ jobs:
       - name: run tests
         run: |
           set -x
-          make install.tools
-
           make test
 
-          make .gitvalidation
           make docs
           make -C schema test
+
+  git-validation:
+    # only this job needs the full git history, and it does not depend on the Go version
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout source code
+        uses: actions/checkout@v7
+        with:
+          # full history, so git-validation can determine the commits of the pull request
+          fetch-depth: 0
+
+      - name: setup go environment
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: validate commits
+        run: |
+          export PATH="$(go env GOPATH)/bin:${PATH}"
+          make install.tools
+          make .gitvalidation
