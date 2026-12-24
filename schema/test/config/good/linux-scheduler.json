@@ -1,0 +1,17 @@
+{
+    "ociVersion": "1.0.0",
+    "process": {
+        "cwd": "/",
+        "scheduler": {
+            "policy": "SCHED_EXT",
+            "nice": 0,
+            "priority": 0,
+            "flags": [
+                "SCHED_FLAG_RESET_ON_FORK"
+            ]
+        }
+    },
+    "root": {
+        "path": "rootfs"
+    }
+}

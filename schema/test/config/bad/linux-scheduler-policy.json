@@ -1,0 +1,12 @@
+{
+    "ociVersion": "1.0.0",
+    "process": {
+        "cwd": "/",
+        "scheduler": {
+            "policy": "SCHED_UNKNOWN"
+        }
+    },
+    "root": {
+        "path": "rootfs"
+    }
+}
