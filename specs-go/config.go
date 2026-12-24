@@ -988,6 +988,8 @@ const (
 	SchedIdle LinuxSchedulerPolicy = "SCHED_IDLE"
 	// SchedDeadline is the Deadline scheduling policy
 	SchedDeadline LinuxSchedulerPolicy = "SCHED_DEADLINE"
+	// SchedExt is the Extensible scheduling policy
+	SchedExt LinuxSchedulerPolicy = "SCHED_EXT"
 )
 
 // LinuxSchedulerFlag represents the flags used by the Linux Scheduler.

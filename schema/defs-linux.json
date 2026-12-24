@@ -359,7 +359,8 @@
                 "SCHED_BATCH",
                 "SCHED_ISO",
                 "SCHED_IDLE",
-                "SCHED_DEADLINE"
+                "SCHED_DEADLINE",
+                "SCHED_EXT"
             ]
         },
         "SchedulerFlag": {

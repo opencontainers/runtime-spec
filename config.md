@@ -316,6 +316,12 @@ For Linux-based systems, the `process` object supports the following process-spe
         * `SCHED_ISO`
         * `SCHED_IDLE`
         * `SCHED_DEADLINE`
+        * `SCHED_EXT`
+
+        `SCHED_EXT` selects the Linux extensible scheduler class and is available since Linux 6.12 (requires a kernel built with `CONFIG_SCHED_CLASS_EXT`).
+        A process with the `SCHED_EXT` policy is treated as `SCHED_NORMAL` and scheduled by the fair scheduler until a sched_ext scheduler is loaded, and reverts to the fair scheduler if the sched_ext scheduler is unloaded or aborts.
+        For `SCHED_EXT`, `nice` is interpreted as for `SCHED_OTHER`, and `priority` MUST be 0.
+        For more information, see the Linux kernel [sched_ext documentation][sched-ext].
 
     * **`nice`** (int32, OPTIONAL) is the nice value for the process, affecting its priority. A lower nice value corresponds to a higher priority. If not set, the runtime must use the value 0.
     * **`priority`** (int32, OPTIONAL) represents the static priority of the process, used by real-time policies like SCHED_FIFO and SCHED_RR. If not set, the runtime must use the value 0.
@@ -1186,6 +1192,7 @@ Here is a full example `config.json` for reference.
 [selinux]:https://selinuxproject.org/page/Main_Page
 [no-new-privs]: https://www.kernel.org/doc/Documentation/prctl/no_new_privs.txt
 [proc_2]: https://www.kernel.org/doc/Documentation/filesystems/proc.txt
+[sched-ext]: https://docs.kernel.org/scheduler/sched-ext.html
 [umask.2]: https://pubs.opengroup.org/onlinepubs/009695399/functions/umask.html
 [semver-v2.0.0]: https://semver.org/spec/v2.0.0.html
 [ieee-1003.1-2008-xbd-c8.1]: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap08.html#tag_08_01
