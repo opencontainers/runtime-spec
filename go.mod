@@ -1,3 +1,3 @@
 module github.com/opencontainers/runtime-spec
 
-go 1.21
+go 1.24

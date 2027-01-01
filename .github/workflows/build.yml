@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         # our oldest (officially) supported version and the two upstream-supported versions
-        go: [1.21.x, oldstable, stable]
+        go: [1.24.x, oldstable, stable]
 
     steps:
       - name: checkout source code
